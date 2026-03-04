@@ -1,0 +1,16 @@
+<p>signal works!</p>
+@if (loading()) {
+  <p>Loading products...</p>
+}
+
+@if (error()) {
+  <p style="color:red">{{ error() }}</p>
+}
+
+@for (product of products(); track product.id) {
+  <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+    <img [src]="product.image" width="80">
+    <h3>{{ product.title }}</h3>
+    <p>Price: ${{ product.price }}</p>
+  </div>
+}
