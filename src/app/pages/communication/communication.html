@@ -1,1 +1,4 @@
-<p>communication works!</p>
+<h1>THIS IS PARENT COMPONENT</h1>
+<Strong>Data From Child:</Strong>{{child}}
+
+<app-child [messagefromparent]="parent" (messagetoparent)= "fromchild($event)"></app-child>
