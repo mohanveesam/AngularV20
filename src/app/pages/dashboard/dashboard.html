@@ -1,1 +1,34 @@
 <p>dashboard works!</p>
+
+<h2>1. Show Simple Array of Data</h2>
+@for(fruit of fruits; track $index){
+  <div>{{fruit}}</div>
+}
+
+<h2>2. Array of Objects (MOST COMMON — real time)</h2>
+@for(user of users; track $index){
+    <p>Name: {{user.name}}, Age: {{user.age}}</p>
+}
+<h2>3. Object Inside Array (Real API structure)</h2>
+@for (emp of employees; track $index){
+  <p>{{emp.name}}, {{emp.address.city}}, {{emp.address.pincode}}</p>
+}
+
+<h2>4. Array Inside Array</h2>
+@for (row of numbers; track $index) {
+  <div>
+    @for (num of row; track $index) {
+      <span>{{ num }} </span>
+    }
+  </div>
+}
+
+<h2>5. Array Inside Object (Real time API)</h2>
+
+@for(student of students; track $index){
+  <p>{{student.name}}</p>
+  @for(mark of student.marks; track $index){
+        {{mark}}
+  }
+}
+
